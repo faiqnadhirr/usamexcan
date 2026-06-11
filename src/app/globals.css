@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark-first: these are the default. The .light class flips a few. */
+    --background: 218 33% 6%;
+    --foreground: 213 33% 93%;
+    --card: 216 28% 10%;
+    --card-foreground: 213 33% 93%;
+    --muted: 216 22% 14%;
+    --muted-foreground: 217 13% 62%;
+    --accent: 216 25% 17%;
+    --accent-foreground: 213 33% 93%;
+    --secondary: 216 24% 15%;
+    --secondary-foreground: 213 33% 93%;
+    --border: 216 20% 17%;
+    --input: 216 20% 17%;
+    --ring: 153 75% 53%;
+
+    --primary: 153 75% 53%;
+    --primary-foreground: 150 60% 6%;
+
+    --signal: 153 75% 53%;
+    --heat: 35 100% 62%;
+    --alarm: 0 100% 68%;
+
+    --radius: 0.9rem;
+
+    /* Font stacks. Loaded at runtime via <link> in the layout; degrade
+       gracefully to system fonts if Google Fonts is unavailable. */
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image:
+      radial-gradient(120% 80% at 50% -10%, hsl(153 60% 18% / 0.18), transparent 60%),
+      radial-gradient(80% 60% at 100% 0%, hsl(35 70% 30% / 0.08), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Respect reduced-motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  .glass {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  /* Hide scrollbars on horizontal scrollers but keep functionality. */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
